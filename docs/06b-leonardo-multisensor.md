@@ -10,7 +10,8 @@
 | --- | --- | --- |
 | Leonardo (ATmega32U4) | Sí | Montaje de esta práctica |
 | Micro / Pro Micro ATmega32U4 | Sí | Adaptar el mapa de pines |
-| UNO R3 / Nano V3 clásico (ATmega328P) | No | Serial + Python o Web Serial en una aplicación compatible |
+
+Para Arduino UNO y su comunicación Serial, consulta la [sección 6](06-arduino.md). Esta práctica se centra exclusivamente en el Leonardo.
 
 Consulta el [mapa oficial del Leonardo](https://docs.arduino.cc/resources/pinouts/A000057-full-pinout.pdf) y la [biblioteca Keyboard](https://docs.arduino.cc/language-reference/en/functions/usb/Keyboard/).
 
@@ -55,7 +56,18 @@ Los nombres de modelo de los módulos IR, LDR, Touch y micrófono se usan como r
 | HC-SR04 ultrasónico | Distancia física por tiempo de vuelo del eco | TRIG entrada de disparo y ECHO salida de pulso | Aproximar mano/cuerpo hasta 1,50 m; orientar a un espacio libre de paredes próximas. |
 | Micrófono de umbral (tipo KY-038 o equivalente) | Picos de amplitud sonora, no palabras ni frecuencia | DO activa en LOW | Aplaudir o producir percusión; ajustar el potenciómetro hasta que el LED de detección responda al sonido deseado. AO queda libre. |
 
-### 6B.2.2. Comportamiento de las teclas
+### 6B.2.2. Laboratorio visual e interactivo
+
+Explora el funcionamiento de los cinco sensores con las ilustraciones de los módulos y sus controles. El simulador muestra el estado de la señal, la tecla virtual y la respuesta según el programa V3. En el modo **Probar teclado / Leonardo**, también puedes comprobar las teclas reales que llegan desde el dispositivo conectado por USB.
+
+<a href="../examples/leonardo-sensores/" target="_blank" rel="noopener" class="md-button md-button--primary">Abrir laboratorio en pantalla completa</a>
+
+<iframe src="../examples/leonardo-sensores/" title="Laboratorio interactivo de los cinco sensores del Arduino Leonardo" loading="lazy" style="width:100%;height:1070px;border:1px solid var(--md-default-fg-color--lighter);border-radius:12px;background:transparent;" allowfullscreen></iframe>
+
+!!! note "Interpretación de las imágenes"
+    Las imágenes son ilustraciones didácticas originales de módulos representativos, no fotografías del montaje físico del proyecto. Cada tarjeta incluye una referencia externa con fotografías. Los umbrales del IR y LDR utilizados para simular son orientativos; el rango de 150/160 cm y la separación de 200 ms del micrófono corresponden al código V3.
+
+### 6B.2.3. Comportamiento de las teclas
 
 - **IR, LDR y Touch:** la flecha permanece presionada mientras la entrada está activa, igual que un contacto del Makey Makey.
 - **HC-SR04:** inicia ↓ tras dos mediciones consecutivas dentro de 2–150 cm; libera ↓ tras tres mediciones consecutivas a 160 cm o más, o sin eco válido. Entre 150 y 160 cm conserva el estado.
@@ -399,20 +411,6 @@ El código inicial del PIR empleaba `Keyboard.press` y podía producir repetici�
 | V2 | Alcance reducido a 1,5 m, histéresis 150/160 cm, confirmación 2/3 lecturas e interrupción de ECHO en D7. |
 | V3 | Micrófono trasladado de D6 a D0, captura FALLING por interrupción y pulsación única con intervalo de 200 ms. Se elimina el filtro de reposo de 50 ms que podía dificultar la detección. Se mantiene la lógica ultrasónica V2. |
 
-## 6B.7. Alternativa para UNO R3 o Nano V3 clásico
-
-Para las placas sin HID USB nativo, se conserva la solución sin modificar firmware: **Serial + puente Python**. El sketch de cinco entradas envía estados 0/1 en orden derecha, izquierda, arriba, abajo y espacio. Trabaja con contactos a GND activos en LOW; para módulos activos HIGH o analógicos debes adaptar la lectura.
-
-- [Descargar sketch UNO/Nano (.ino)](descargas/arduino-leonardo/uno_nano_serial/uno_nano_serial.ino)
-- [Descargar puente Python (.py)](descargas/arduino-leonardo/arduino_teclado.py)
-
-~~~bash
-py -m pip install pyserial pynput
-py arduino_teclado.py COM3
-~~~
-
-Cambia COM3 por el puerto real y cierra el Monitor serie antes de ejecutar el puente. Ctrl+C lo detiene y libera las teclas. En macOS/Linux usa python3 y el nombre de puerto correspondiente; en Wayland puede requerirse otra solución. En un navegador compatible, Web Serial es otra ruta, pero requiere adaptar la aplicación web para interpretar los datos: no convierte UNO/Nano en teclados del sistema.
-
-**Práctica:** documenta el montaje, registra qué acciones activan las cinco teclas, y presenta un video breve con una escena sonora/visual controlada corporalmente.
+**Práctica de cierre:** documenta el montaje, registra qué acciones activan las cinco teclas y presenta un video breve con una escena sonora y visual controlada corporalmente.
 
 [Volver a Arduino e interfaces físicas](06-arduino.md) · [Comunicación hardware–software](07-comunicacion.md)

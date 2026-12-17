@@ -38,7 +38,7 @@ La documentación se estructura en trece secciones principales y dos secciones c
 | 12 | Operación y mantenimiento | Cómo montar, encender, apagar y conservar el sistema. |
 | 13 | Entrega y transferencia | Qué se entrega y cómo se transfiere al equipo docente. |
 
-**Práctica de hardware:** [Arduino Leonardo como teclado multisensor (6B)](06b-leonardo-multisensor.md): versión V3 de cinco sensores, conexiones, calibración, interrupciones y sketches descargables para controlar las escenas de Makey Makey.
+**Práctica de hardware:** [Arduino Leonardo como teclado multisensor (6B)](06b-leonardo-multisensor.md): versión V3 de cinco sensores, conexiones, calibración, interrupciones, laboratorio visual interactivo y sketches descargables para controlar las escenas de Makey Makey.
 
 ## Relación con Google Classroom
 

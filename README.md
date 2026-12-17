@@ -26,7 +26,7 @@ mkdocs.yml             # Configuración de MkDocs Material
 .github/workflows/     # Publicación automática en GitHub Pages
 ```
 
-**Montaje de referencia:** [Arduino Leonardo V3, cinco sensores](docs/06b-leonardo-multisensor.md), con [firmware descargable](docs/descargas/arduino-leonardo/leonardo_multisensor/leonardo_multisensor.ino).
+**Montaje de referencia:** [Arduino Leonardo V3, cinco sensores](docs/06b-leonardo-multisensor.md), con un laboratorio visual interactivo de sensores y [firmware descargable](docs/descargas/arduino-leonardo/leonardo_multisensor/leonardo_multisensor.ino).
 
 ## Clase en Google Classroom
 

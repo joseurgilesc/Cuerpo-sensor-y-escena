@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Laboratorio interactivo de sensores — Arduino Leonardo V3</title>
+<style>
+:root{color-scheme:light dark;--paper:#f6f7fa;--surface:#fff;--ink:#233041;--muted:#647184;--line:#dce2eb;--accent:#087e83;--accent-bg:#e3f3f2;--on:#176e45;--on-bg:#d9f6e5;--shadow:0 3px 12px #2738530a}
+@media(prefers-color-scheme:dark){:root{--paper:#10151d;--surface:#1c2430;--ink:#edf2f7;--muted:#a7b4c4;--line:#344154;--accent:#7bd8d7;--accent-bg:#173e43;--on:#8fe5ae;--on-bg:#1b4534;--shadow:none}}
+*{box-sizing:border-box}body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);margin:0;padding:18px;line-height:1.5}main{max-width:1150px;margin:auto}header{margin-bottom:16px}h1{font-size:clamp(1.3rem,4vw,1.9rem);line-height:1.22;margin:0 0 6px}h2{font-size:1.03rem;margin:0}p{margin:.3rem 0 .8rem}small,.muted{color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.toolbar button,button.action{font:inherit;font-weight:650;border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--ink);background:var(--surface);cursor:pointer}.toolbar button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-bg)}button.action{background:var(--accent-bg);color:var(--accent);border-color:var(--accent);width:100%;margin-top:6px}button:disabled,input:disabled,select:disabled{opacity:.5;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.keyboard{display:grid;grid-template-columns:repeat(4,1fr) 1.6fr;gap:7px;padding:10px;margin:0 0 15px;background:var(--surface);border:1px solid var(--line);border-radius:12px}.key{min-width:0;min-height:58px;border:1px solid var(--line);border-bottom:3px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;background:var(--paper);transition:background .12s}.key strong{font-size:1.55rem;line-height:1.2}.key small{font-size:.7rem}.key.on{color:var(--on);background:var(--on-bg);border-color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.sensor{display:flex;flex-direction:column;min-width:0;gap:8px;position:relative;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:12px;box-shadow:var(--shadow)}.sensor.on{border-color:var(--on)}.sensor>img{width:100%;height:132px;object-fit:contain;background:#eef2f6;border-radius:8px;display:block}.heading{display:flex;align-items:start;gap:8px;justify-content:space-between}.pin{font-size:.7rem;white-space:nowrap;border:1px solid var(--line);border-radius:5px;padding:3px 6px;color:var(--muted)}.sensor p{font-size:.82rem;line-height:1.42;margin:0;color:var(--muted)}.readout{font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent);font-size:1.02rem}.control{margin-top:auto;display:flex;flex-direction:column;gap:5px}.control label{font-size:.82rem;font-weight:650;display:block}.control input[type="range"]{width:100%;accent-color:var(--accent);margin:1px 0}.control select{width:100%;padding:5px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);font:inherit;font-size:.8rem}.signal{display:flex;align-items:center;gap:6px;padding:8px 0 0;border-top:1px solid var(--line);font-size:.77rem;color:var(--muted);min-height:38px}.led{width:10px;height:10px;border-radius:50%;background:#9ca8b4;flex:none}.sensor.on .led{background:var(--on);box-shadow:0 0 0 3px var(--on-bg)}.sensor.on .signal{color:var(--on)}.wave{height:38px;background:var(--paper);border-radius:6px;padding:2px 7px;display:flex;align-items:center}.wave svg{width:100%;height:100%}.wave path{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}.sensor.on .wave path{stroke:var(--on)}.eventlog{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.85rem}.eventlog span{color:var(--muted)}.eventlog strong{font-size:.9rem}.sensor a{font-size:.73rem;color:var(--accent);text-decoration:underline}.note{font-size:.78rem;color:var(--muted);margin-top:12px}
+@media(max-width:780px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:435px){body{padding:10px}.grid{grid-template-columns:1fr}.sensor>img{height:128px}.key small{font-size:.65rem}.key strong{font-size:1.15rem}}
+</style>
+</head>
+<body><main>
+<header><h1>Laboratorio de interacción: cinco sensores</h1><p class="muted">Mueve los controles para ver la señal digital y la tecla que enviaría el Leonardo V3. Las ilustraciones representan módulos típicos; comprueba las etiquetas de tu placa real.</p></header>
+<div class="toolbar" aria-label="Modo del laboratorio">
+<button id="simMode" aria-pressed="true">Simular sensores</button>
+<button id="realMode" aria-pressed="false">Probar teclado / Leonardo</button>
+<button id="reset">Reiniciar</button>
+</div>
+<div id="modeHelp" class="muted" style="font-size:.85rem;margin-bottom:9px">Simulación: no se conecta al Arduino ni solicita acceso al micrófono.</div>
+<div class="keyboard" aria-label="Teclas de salida">
+<div id="k-ArrowLeft" class="key"><strong>←</strong><small>LDR</small></div><div id="k-ArrowUp" class="key"><strong>↑</strong><small>Touch</small></div><div id="k-ArrowDown" class="key"><strong>↓</strong><small>Distancia</small></div><div id="k-ArrowRight" class="key"><strong>→</strong><small>IR</small></div><div id="k-Space" class="key"><strong>ESPACIO</strong><small>Micrófono</small></div>
+</div>
+<div class="grid">
+<article class="sensor" id="s-ArrowRight"><img src="../../assets/sensores-leonardo/infrarrojo.svg" alt="Ilustración de un módulo infrarrojo con emisor y receptor"><div class="heading"><h2>Infrarrojo</h2><span class="pin">D2 · LOW</span></div><p>El emisor ilumina un objeto y el receptor detecta la luz reflejada.</p><div class="control"><label for="ir">Distancia de la mano (simulada)</label><output id="irValue" class="readout">35 cm</output><input id="ir" type="range" min="2" max="50" value="35"><small>Umbral demostrativo: 15 cm. El real se calibra en el módulo.</small></div><div class="signal"><span class="led"></span><span id="irSignal">DO HIGH · → libre</span></div><a href="https://sensorkit.joy-it.net/en/sensors/ky-032" target="_blank" rel="noopener noreferrer">Foto y referencia del módulo</a></article>
+<article class="sensor" id="s-ArrowLeft"><img src="../../assets/sensores-leonardo/ldr.svg" alt="Ilustración de módulo LDR con fotorresistencia y comparador"><div class="heading"><h2>LDR · luz</h2><span class="pin">D3 · LOW</span></div><p>El comparador convierte el cambio de iluminación en HIGH o LOW.</p><div class="control"><label for="light">Iluminación simulada</label><output id="lightValue" class="readout">70%</output><input id="light" type="range" min="0" max="100" value="70"><label for="lightMode">Respuesta del módulo</label><select id="lightMode"><option value="dark">LOW al oscurecer</option><option value="bright">LOW al iluminar</option></select><small>Umbral demostrativo: 35%; el sentido depende del módulo.</small></div><div class="signal"><span class="led"></span><span id="lightSignal">DO HIGH · ← libre</span></div><a href="https://pi-electronic.com/products/ldr-light-sensor-module-3-pin" target="_blank" rel="noopener noreferrer">Foto y referencia del módulo</a></article>
+<article class="sensor" id="s-ArrowUp"><img src="../../assets/sensores-leonardo/touch.svg" alt="Ilustración de módulo capacitivo TTP223 de superficie circular"><div class="heading"><h2>Touch capacitivo</h2><span class="pin">D4 · HIGH</span></div><p>El electrodo cambia su capacitancia al contacto del dedo.</p><div class="control"><button class="action" id="touch" aria-pressed="false">Tocar sensor</button><small>Activa o suelta el contacto. En el montaje, la flecha se mantiene mientras tocas.</small></div><div class="signal"><span class="led"></span><span id="touchSignal">OUT LOW · ↑ libre</span></div><a href="https://cahamo.delphidabbler.com/demos/touch-button/" target="_blank" rel="noopener noreferrer">Foto y referencia del módulo</a></article>
+<article class="sensor" id="s-ArrowDown"><img src="../../assets/sensores-leonardo/hcsr04.svg" alt="Ilustración de HC-SR04 con dos transductores ultrasónicos"><div class="heading"><h2>Ultrasónico HC-SR04</h2><span class="pin">D5 / D7</span></div><p>Envía un pulso y mide el tiempo de retorno del eco para estimar la distancia.</p><div class="control"><label for="distance">Distancia del cuerpo</label><output id="distanceValue" class="readout">200 cm</output><input id="distance" type="range" min="2" max="230" value="200"><div class="wave" aria-hidden="true"><svg viewBox="0 0 180 30" preserveAspectRatio="none"><path id="echoWave" d="M0 26 H18 V5 H125 V26 H180"/></svg></div><small id="echoTime">ECHO ≈ 11,6 ms</small><small>Activa ≤150 cm; libera ≥160 cm. Filtro V3: 2/3 lecturas, ciclo de 70 ms.</small></div><div class="signal"><span class="led"></span><span id="distanceSignal">↓ libre</span></div><a href="https://commons.wikimedia.org/wiki/File:SparkFun_HC-SR04_Ultrasonic-Sensor_13959-01a.jpg" target="_blank" rel="noopener noreferrer">Foto y referencia del módulo</a></article>
+<article class="sensor" id="s-Space"><img src="../../assets/sensores-leonardo/microfono.svg" alt="Ilustración de módulo de micrófono con cápsula y potenciómetro"><div class="heading"><h2>Micrófono</h2><span class="pin">D0 · FALLING</span></div><p>Un pico sonoro por encima del umbral genera un flanco HIGH → LOW.</p><div class="control"><button class="action" id="clap">Simular aplauso</button><div class="wave" aria-hidden="true"><svg viewBox="0 0 180 30" preserveAspectRatio="none"><path id="micWave" d="M0 5 H180"/></svg></div><small>Una pulsación breve de espacio; mínimo 200 ms entre eventos V3.</small></div><div class="signal"><span class="led"></span><span id="micSignal">DO HIGH · espacio libre</span></div><a href="https://sensorkit.joy-it.net/en/sensors/ky-038" target="_blank" rel="noopener noreferrer">Foto y referencia del módulo</a></article>
+</div>
+<div class="eventlog"><span>Último evento:</span><strong id="last" aria-live="polite">Sin eventos</strong></div>
+<p class="note">En modo prueba, las teclas recibidas por esta página se resaltan, también si provienen de un Leonardo conectado por USB. No se leen voltajes ni sensores directamente. El modelo simulado omite ruido, reflectividad y tolerancias reales.</p>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const keys=["ArrowLeft","ArrowUp","ArrowDown","ArrowRight","Space"];
+const names={ArrowLeft:"← LDR",ArrowUp:"↑ Touch",ArrowDown:"↓ Ultrasónico",ArrowRight:"→ Infrarrojo",Space:"ESPACIO · Micrófono"};
+const active=Object.fromEntries(keys.map(k=>[k,false]));
+let mode="sim", touched=false, near=0, far=0, lastClap=-Infinity, clapTimer=0;
+const controls=["ir","light","lightMode","distance","touch","clap"];
+function status(k,on,record=true){
+ if(active[k]===on) return;
+ active[k]=on;
+ $("k-"+k).classList.toggle("on",on);
+ $("s-"+k).classList.toggle("on",on);
+ if(record) $("last").textContent=names[k]+" · "+(on?"activada":"liberada");
+}
+function updateDigital(){
+ if(mode!=="sim")return;
+ const ir=+$("ir").value, light=+$("light").value;
+ const irOn=ir<=15, lightOn=$("lightMode").value==="dark"?light<=35:light>=35;
+ $("irValue").textContent=ir+" cm";$("lightValue").textContent=light+"%";
+ status("ArrowRight",irOn);status("ArrowLeft",lightOn);status("ArrowUp",touched);
+ $("irSignal").textContent="DO "+(irOn?"LOW · → activa":"HIGH · → libre");
+ $("lightSignal").textContent="DO "+(lightOn?"LOW · ← activa":"HIGH · ← libre");
+ $("touchSignal").textContent="OUT "+(touched?"HIGH · ↑ activa":"LOW · ↑ libre");
+ $("touch").textContent=touched?"Soltar sensor":"Tocar sensor";$("touch").setAttribute("aria-pressed",String(touched));
+}
+function updateDistanceGraphic(){
+ const d=+$("distance").value;
+ $("distanceValue").textContent=d+" cm";
+ const us=d*58;
+ $("echoTime").textContent="ECHO ≈ "+(us/1000).toLocaleString("es",{maximumFractionDigits:2})+" ms";
+ const end=18+Math.round(150*d/230);
+ $("echoWave").setAttribute("d","M0 26 H18 V5 H"+end+" V26 H180");
+}
+function sampleDistance(){
+ if(mode!=="sim")return;
+ const d=+$("distance").value;
+ if(d<=150){near=Math.min(2,near+1);far=0;}else if(d>=160){far=Math.min(3,far+1);near=0;}else{near=0;far=0;}
+ if(near>=2)status("ArrowDown",true);
+ if(far>=3)status("ArrowDown",false);
+ $("distanceSignal").textContent=(active.ArrowDown?"↓ activa":"↓ libre")+" · "+(d>150&&d<160?"histéresis (mantiene estado)":(d<=150?"presencia "+near+"/2":"ausencia "+far+"/3"));
+}
+function clap(){
+ if(mode!=="sim")return;
+ const now=performance.now();
+ if(now-lastClap<200){$("last").textContent="Micrófono · intervalo de 200 ms";return;}
+ lastClap=now;status("Space",true);
+ $("micWave").setAttribute("d","M0 5 H35 V25 H75 V5 H180");$("micSignal").textContent="DO LOW · SPACE enviado";
+ clearTimeout(clapTimer);clapTimer=setTimeout(()=>{status("Space",false);$("micWave").setAttribute("d","M0 5 H180");$("micSignal").textContent="DO HIGH · espacio libre";},100);
+}
+function clearKeys(){keys.forEach(k=>status(k,false,false));clearTimeout(clapTimer);}
+function reset(){
+ clearKeys();near=0;far=0;touched=false;lastClap=-Infinity;
+ $("ir").value=35;$("light").value=70;$("lightMode").value="dark";$("distance").value=200;
+ $("touch").textContent="Tocar sensor";$("touch").setAttribute("aria-pressed","false");$("micWave").setAttribute("d","M0 5 H180");
+ if(mode==="sim"){updateDigital();updateDistanceGraphic();sampleDistance();$("micSignal").textContent="DO HIGH · espacio libre";}
+ else ["irSignal","lightSignal","touchSignal","distanceSignal","micSignal"].forEach(id=>$(id).textContent="Esperando tecla USB…");
+ $("last").textContent="Sin eventos";
+}
+function setMode(next){
+ mode=next;controls.forEach(id=>$(id).disabled=mode==="real");
+ $("simMode").setAttribute("aria-pressed",String(mode==="sim"));$("realMode").setAttribute("aria-pressed",String(mode==="real"));
+ $("modeHelp").textContent=mode==="sim"?"Simulación: no se conecta al Arduino ni solicita acceso al micrófono.":"Prueba USB: haz clic en un área libre de esta página y activa el sensor o presiona una tecla. Los controles simulados quedan deshabilitados.";
+ reset();
+ if(mode==="real")document.activeElement.blur();
+}
+["ir","light","lightMode"].forEach(id=>$(id).addEventListener("input",updateDigital));
+$("touch").addEventListener("click",()=>{touched=!touched;updateDigital();});
+$("distance").addEventListener("input",updateDistanceGraphic);
+$("clap").addEventListener("click",clap);
+$("simMode").addEventListener("click",()=>setMode("sim"));
+$("realMode").addEventListener("click",()=>setMode("real"));
+$("reset").addEventListener("click",reset);
+function realKey(e,on){
+ if(mode!=="real"||/^(INPUT|SELECT|BUTTON|A)$/.test(e.target.tagName))return;
+ const k=e.code==="Space"||e.key===" "?"Space":e.key;
+ if(!keys.includes(k))return;
+ e.preventDefault();if(e.repeat)return;
+ status(k,on);
+ const signals={ArrowRight:"irSignal",ArrowLeft:"lightSignal",ArrowUp:"touchSignal",ArrowDown:"distanceSignal",Space:"micSignal"};
+ $(signals[k]).textContent=on?"Tecla USB recibida":"Tecla USB liberada";
+}
+window.addEventListener("keydown",e=>realKey(e,true));window.addEventListener("keyup",e=>realKey(e,false));
+window.addEventListener("blur",()=>{if(mode==="real"){clearKeys();["irSignal","lightSignal","touchSignal","distanceSignal","micSignal"].forEach(id=>$(id).textContent="Esperando tecla USB…");}});
+setInterval(sampleDistance,70);reset();
+})();
+</script></body></html>

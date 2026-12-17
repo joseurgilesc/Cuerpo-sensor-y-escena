@@ -19,6 +19,8 @@ El código se entrega en el repositorio, organizado por tipo:
 - [Prueba PIR (histórica, descartada)](descargas/arduino-leonardo/pir_prueba/pir_prueba.ino)
 - [UNO/Nano Serial](descargas/arduino-leonardo/uno_nano_serial/uno_nano_serial.ino) y [puente Python](descargas/arduino-leonardo/arduino_teclado.py)
 
+**Laboratorio interactivo de sensores:** [práctica 6B](06b-leonardo-multisensor.md), con cinco ilustraciones y modo de prueba USB.
+
 **Ejemplos audiovisuales:** [captura corporal web](04-captura-corporal.md) y [escenas controladas con teclado](05-makey-makey.md).
 
 <a id="122-diagramas-electronicos"></a>
@@ -99,7 +101,7 @@ Registro mensual del avance técnico, alineado con el cronograma (ver [1. Presen
 | --- | --- |
 | `docs/` | Documentación técnica |
 | `docs/descargas/arduino-leonardo/` | Seis sketches .ino y puente Python |
-| `docs/examples/` | 17 ejemplos web publicados: captura corporal, pintura y ocho escenas de teclado |
+| `docs/examples/` | 18 recursos web: 17 ejemplos audiovisuales y el laboratorio interactivo de sensores Leonardo V3 |
 | `docs/assets/` | Diagramas, logotipos, fotografías y capturas |
 | `mkdocs.yml` | Configuración y navegación del sitio |
 | `.github/workflows/` | Publicación automática |
