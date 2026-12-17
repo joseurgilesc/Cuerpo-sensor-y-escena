@@ -2,6 +2,9 @@
 
 > **Meta práctica:** crear un instrumento físico que transforme gestos o contactos en letras (**A, S, D, F**) para controlar imagen y sonido, como con Makey Makey.
 
+!!! tip "Ruta directa con Arduino Leonardo"
+    Para controlar las flechas y el espacio con infrarrojo, LDR, Touch, micrófono y HC-SR04, sin Python ni puente Serial, consulta la [nueva práctica de Arduino Leonardo como teclado multisensor](06b-leonardo-multisensor.md). Esta sección conserva la ruta original para UNO R3 y los ejemplos de sensores individuales.
+
 ## 6.1. Conoce el Arduino UNO R3
 
 Arduino UNO R3 es una placa basada en el microcontrolador ATmega328P. El programa («sketch») se carga por USB y se ejecuta en la placa, incluso sin mantener abierto el entorno de programación.

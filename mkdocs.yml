@@ -61,6 +61,7 @@ nav:
   - "4B. Captura de profundidad: Orbbec + openFrameworks": 04b-orbbec-openframeworks.md
   - "5. Makey Makey": 05-makey-makey.md
   - "6. Arduino e interfaces físicas": 06-arduino.md
+  - "6B. Arduino Leonardo: teclado multisensor": 06b-leonardo-multisensor.md
   - "7. Comunicación entre hardware y software": 07-comunicacion.md
   - "8. Visuales generativos": 08-visuales.md
   - "9. Integración sonora con Tone.js": 09-sonido.md

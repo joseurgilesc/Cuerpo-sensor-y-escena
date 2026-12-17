@@ -22,6 +22,8 @@ Serial es el canal de datos entre Arduino y el computador. **No es lo mismo que 
 
 Para trabajar con **p5.js / Tone.js** en el navegador, Makey Makey puede escucharse con `keydown` y `keyup`. Arduino UNO puede incorporarse por Web Serial en navegadores compatibles, con permiso del usuario, o mediante un puente que reenvíe sus mensajes. El Monitor serie y otro programa normalmente no pueden abrir el mismo puerto simultáneamente.
 
+Para una aplicación directa de HID, consulta la [práctica de Leonardo con IR, LDR, Touch, micrófono y ultrasonido](06b-leonardo-multisensor.md). Los ejemplos de Makey Makey reciben las cinco teclas sin utilizar Serial.
+
 ### Ejemplo mínimo de teclado en una página web
 
 ~~~html

@@ -40,6 +40,9 @@ Las entradas frontales más útiles para estos ejercicios son:
 !!! tip "Probar sin Makey Makey"
     Todos los ejemplos también funcionan con el **teclado del computador**. Esto permite probar primero el comportamiento y luego conectar las mismas teclas al Makey Makey.
 
+!!! tip "Alternativa con sensores físicos"
+    Los mismos ejemplos pueden recibir pulsaciones de un [Arduino Leonardo con cinco sensores](06b-leonardo-multisensor.md) mediante USB HID, sin programas adicionales. Las teclas disponibles son las cuatro flechas y SPACE.
+
 ## 5.2. Ejemplo 1 — grupos de columnas
 
 Cada entrada activa un **grupo de columnas** distribuido con distancias inspiradas en la serie de Fibonacci. Las columnas apagadas permanecen blancas y, al activarse, aparecen colores intensos acompañados por acordes armónicos.
