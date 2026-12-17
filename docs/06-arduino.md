@@ -5,6 +5,51 @@
 !!! tip "Ruta directa con Arduino Leonardo"
     Para controlar las flechas y el espacio con infrarrojo, LDR, Touch, micrófono y HC-SR04, sin Python ni puente Serial, consulta la [nueva práctica de Arduino Leonardo como teclado multisensor](06b-leonardo-multisensor.md). Esta sección conserva la ruta original para UNO R3 y los ejemplos de sensores individuales.
 
+## Cinco pruebas con sensores
+
+Conecta el Leonardo por USB y abre el primer ejemplo. Si ya envía estas teclas, puedes empezar sin cambiar el programa ni abrir el monitor Serial.
+
+| Sensor | Gesto | Tecla |
+| --- | --- | --- |
+| LDR | Haz sombra y vuelve a iluminar | ← |
+| Ultrasonido | Acerca la mano y retírala | ↓ |
+| Touch capacitivo | Toca y suelta | ↑ |
+| Micrófono | Da una palmada | Espacio |
+
+Cada ejemplo **V8** responde a los cuatro sensores. También puedes usar el teclado o tocar los botones de la pantalla. Primero prueba en silencio. Para escuchar las notas, pulsa **Activar sonido** y usa audífonos para evitar que el micrófono capte los altavoces.
+
+### 1. Mapa de señales
+
+Activa cada sensor una vez. Los cuatro contadores deben marcar 1. Si alguno queda en cero, prueba su tecla en la misma ventana para aislar el problema.
+
+<a href="../examples/arduino-escenas/?escena=1" target="_blank" rel="noopener" class="md-button md-button--primary">▶ Abrir Mapa de señales</a>
+
+### 2. Agua y ecos
+
+Cada sensor genera ondas desde un punto distinto. Alterna sombra y contacto y suma una palmada cuando las ondas se crucen.
+
+<a href="../examples/arduino-escenas/?escena=2" target="_blank" rel="noopener" class="md-button md-button--primary">▶ Abrir Agua y ecos</a>
+
+### 3. Jardín de Fibonacci
+
+Cambia el color con la LDR, invierte el giro con el ultrasonido, abre la flor con el touch y dale un latido con una palmada.
+
+<a href="../examples/arduino-escenas/?escena=3" target="_blank" rel="noopener" class="md-button md-button--primary">▶ Abrir Jardín de Fibonacci</a>
+
+### 4. Constelaciones
+
+Siembra estrellas con la LDR, atráelas con el ultrasonido, hazlas girar con el touch y dispérsalas con el micrófono.
+
+<a href="../examples/arduino-escenas/?escena=4" target="_blank" rel="noopener" class="md-button md-button--primary">▶ Abrir Constelaciones</a>
+
+### 5. Bucle de ocho pasos
+
+Pulsa **Activar sonido**. Graba una nota al pasar la columna iluminada. Superpón otros sensores en las siguientes vueltas. Repite el mismo gesto en el mismo paso para borrar la nota.
+
+<a href="../examples/arduino-escenas/?escena=5" target="_blank" rel="noopener" class="md-button md-button--primary">▶ Abrir Bucle de ocho pasos</a>
+
+[Ver el código compartido de los cinco ejemplos](https://github.com/joseurgilesc/Cuerpo-sensor-y-escena/blob/main/docs/examples/arduino-escenas/sketch.js) · [Consultar el montaje del Leonardo](06b-leonardo-multisensor.md)
+
 ## 6.1. Conoce el Arduino UNO R3
 
 Arduino UNO R3 es una placa basada en el microcontrolador ATmega328P. El programa («sketch») se carga por USB y se ejecuta en la placa, incluso sin mantener abierto el entorno de programación.
