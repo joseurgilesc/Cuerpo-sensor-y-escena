@@ -4,7 +4,8 @@ const scenes = [
   ['Agua y ecos','Lanza ondas desde cuatro puntos. Combina dos gestos y observa sus cruces.'],
   ['Jardín de Fibonacci','LDR cambia el color · Ultrasonido invierte el giro · Touch abre la flor · Micrófono la hace latir.'],
   ['Constelaciones','LDR crea estrellas · Ultrasonido las atrae · Touch las pone en órbita · Micrófono las dispersa.'],
-  ['Bucle de ocho pasos','Activa un sensor para grabar su nota en el paso iluminado. Repite en ese paso para borrarla.']
+  ['Bucle de ocho pasos','Activa un sensor para grabar su nota en el paso iluminado. Repite en ese paso para borrarla.'],
+  ['Marea de luz','LDR · color   /   Ultrasonido · atracción y ondas   /   Touch · apertura y giro   /   Palmada · estallido'] 
 ];
 const inputs = [
   ['ArrowLeft','←','LDR','#6ee8d2',196],
@@ -105,6 +106,8 @@ let start=prev,beat=0;
 function step(now){return Math.floor((now-start)/300)}
 get('#reset').onclick=function(){
   clearKeys();
+  echoes.fill(-10000); hue=178;
+  if(recording) loopButton.click();
   waves=[]; stars=[]; angle=0; start=performance.now(); beat=0;
   pattern.forEach(row=>row.fill(false));
   pads.forEach((pad,i)=>{
@@ -117,12 +120,20 @@ function tick(now){
   const n=step(now);
   if(n===beat)return;
   beat=n;
-  pattern.forEach((row,i)=>{if(row[n%8])note(i)});
+  pattern.forEach((row,i)=>{if(row[n%8]){if(mode===5)pulse(i,now);else note(i)}});
 }
 function hit(i){
   const now=performance.now();
   last[i]=now;
   pads[i].querySelector('span').textContent=++counts[i];
+  if(mode===5){
+    if(recording){
+      tick(now);
+      pattern[i][beat%8]=true;
+    }
+    pulse(i,now);
+    return;
+  }
   if(mode===4){
     tick(now);
     const k=beat%8;
@@ -146,6 +157,91 @@ function circle(x,y,r,color,outline=false){
   if(outline){ctx.strokeStyle=color; ctx.stroke()}
   else{ctx.fillStyle=color; ctx.fill()}
 }
+
+// Marea de luz. Los ecos del bucle no incrementan los contadores físicos.
+const echoes=[-10000,-10000,-10000,-10000];
+let hue=178, recording=false;
+const loopButton=get('#loop');
+loopButton.hidden=mode!==5;
+loopButton.onclick=function(){
+  recording=!recording;
+  this.setAttribute('aria-pressed',String(recording));
+  this.textContent=recording?'Detener bucle':'Grabar bucle';
+  pattern.forEach(row=>row.fill(false));
+  start=performance.now(); beat=0;
+  this.blur();
+};
+function pulse(i,now){
+  echoes[i]=now;
+  if(i===0) hue=(hue+67)%360;
+  if(i===1||i===3){
+    waves.push({i,now});
+    if(waves.length>22) waves.shift();
+  }
+  note(i);
+}
+function tide(now,dt){
+  if(recording) tick(now);
+  const t=now/1000, tau=2*Math.PI;
+  const [light,tow,bloom,burst]=echoes.map(v=>Math.exp(-Math.max(0,now-v)/680));
+  angle+=dt*(.08+.75*bloom-.55*tow);
+  const radius=unit*(.29+.014*Math.sin(t*1.4)-.095*tow+.09*bloom);
+  const cx=w/2, cy=h*.47;
+  ctx.save();
+  ctx.translate(cx,cy);
+  const glow=ctx.createRadialGradient(0,0,0,0,0,unit*.8);
+  glow.addColorStop(0,'hsl('+hue+' 65% '+(15+light*17)+'%)');
+  glow.addColorStop(.6,'#07152b');
+  glow.addColorStop(1,'#030717');
+  ctx.fillStyle=glow;ctx.fillRect(-cx,-cy,w,h);
+  ctx.globalCompositeOperation='lighter';
+  // Filamentos de agua atravesando el campo.
+  for(let n=0;n<28;n++){
+    ctx.beginPath();
+    for(let x=-cx;x<=cx+6;x+=6){
+      const f=x/unit;
+      const y=unit*(.19*Math.sin(f*4+t*.42+n*.053)+.12*Math.sin(f*7-t*.27+n*.073)+.009*(n-14));
+      ctx.lineTo(x,y);
+    }
+    ctx.lineWidth=.85;
+    ctx.strokeStyle='hsla('+ (hue+35+n)+' 90% 68% / .11)';
+    ctx.stroke();
+  }
+  waves=waves.filter(v=>now-v.now<2200);
+  for(const v of waves){
+    const age=Math.max(0,(now-v.now)/2200);
+    ctx.globalAlpha=(1-age)**2;
+    ctx.lineWidth=1.4;
+    for(let j=0;j<3;j++)circle(0,0,unit*(.015+j*.018+age*.79),inputs[v.i][3],true);
+  }
+  // Pares de semillas consecutivas separados por el ángulo áureo.
+  for(let j=1;j<=987;j++){
+    const f=Math.sqrt(j/987), a=j*2.39996323+angle+f*bloom*1.3;
+    const r=f*radius*(1+.13*Math.sin(8*a+t+f*4)) + burst*unit*.42*Math.sin(j*53)**2;
+    const x=r*Math.cos(a), y=r*Math.sin(a);
+    const color='hsl('+(hue+f*66+burst*100)+' 85% 65%)';
+    const size=Math.max(.8,unit*(.0013+.002*f+.001*light));
+    ctx.globalAlpha=.11;
+    circle(x,y,3.5*size,color);
+    ctx.globalAlpha=.82;
+    circle(x,y,size,j%13===0?'#ffd498':color);
+  }
+  for(let j=1;j<=210;j++){
+    const a=j*17+angle*.4, r=(.22+(j%53)/65+.06*Math.sin(t+j))*(1-.68*tow);
+    ctx.globalAlpha=.48+.4*Math.sin(t+j);
+    circle(w*r*Math.cos(a),h*r*Math.sin(a),1+light*1.7,'#ffdeae');
+  }
+  ctx.restore();
+  if(recording){
+    const d=Math.min(w/10,48);
+    for(let k=0;k<8;k++){
+      const x=cx+(k-3.5)*d;
+      circle(x,h-12,4,k===beat%8?'#fff':'#46536e');
+      pattern.forEach((row,i)=>{if(row[k])circle(x+(i-1.5)*6,h-24,2.6,inputs[i][3])});
+    }
+  }
+}
+
 function draw(now){
   const dt=Math.min(.05,(now-prev)/1000);prev=now;
   ctx.fillStyle='#080e1d';ctx.fillRect(0,0,w,h);
@@ -193,6 +289,8 @@ function draw(now){
       s.x=(s.x+dt*dx+1.5)%1-.5;s.y=(s.y+dt*dy+1.5)%1-.5;
       circle((s.x+.5)*w,(s.y+.5)*h,1.6+power[3]*3,inputs[Math.floor(s.a/1.571)][3]);
     }
+  }else if(mode===5){
+    tide(now,dt);
   }else{
     tick(now);
     const dx=w/9,dy=h/5;

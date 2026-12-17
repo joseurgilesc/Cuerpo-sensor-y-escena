@@ -12,6 +12,7 @@ header{justify-content:space-between}
 small{color:#aac0da;letter-spacing:.16em;font-size:11px}
 h1{margin:4px 0;font-size:clamp(19px,3vw,30px)}
 button,a{background:#131f35;color:inherit;border:1px solid #33415b;border-radius:10px;padding:10px;font:inherit;cursor:pointer;text-decoration:none;touch-action:manipulation}
+button[aria-pressed="true"]{background:#9ff2dc;color:#081120}
 a[aria-current],button:hover,a:hover{background:#263b59}
 a[aria-current]{border-color:#93efd5}
 canvas{display:block;width:100%;flex:1;min-height:140px}
@@ -22,12 +23,12 @@ footer button.lit{background:var(--ink);color:#081120}
 @media(max-width:600px){body{font-size:13px}footer button{flex-basis:43%;padding:4px}header,footer{padding:8px}nav{gap:4px}nav>*{padding:8px}}
 </style>
 <header>
-<div><small>ARDUINO / CUATRO SENSORES · V9</small><h1></h1></div>
-<nav aria-label="Ejemplos"><button id="audio">Activar sonido</button><button id="reset">Reiniciar</button></nav>
+<div><small>ARDUINO / CUATRO SENSORES · V10</small><h1></h1></div>
+<nav aria-label="Ejemplos"><button id="loop" hidden aria-pressed="false">Grabar bucle</button><button id="audio">Activar sonido</button><button id="reset">Reiniciar</button></nav>
 </header>
 <canvas aria-label="Escena interactiva"></canvas>
 <p></p>
 <p id="mic-status" style="color:#ffafc5" aria-live="polite"></p>
 <footer></footer>
-<script src="sketch.js?v=9"></script>
+<script src="sketch.js?v=10"></script>
 </html>

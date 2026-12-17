@@ -5,7 +5,9 @@
 !!! tip "Ruta directa con Arduino Leonardo"
     Para controlar las flechas y el espacio con infrarrojo, LDR, Touch, micrófono y HC-SR04, sin Python ni puente Serial, consulta la [nueva práctica de Arduino Leonardo como teclado multisensor](06b-leonardo-multisensor.md). Esta sección conserva la ruta original para UNO R3 y los ejemplos de sensores individuales.
 
-## Cinco pruebas con sensores
+<a id="cinco-pruebas-con-sensores"></a>
+
+## Seis pruebas con sensores
 
 Conecta el Leonardo por USB y abre el primer ejemplo. Si ya envía estas teclas, puedes empezar sin cambiar el programa ni abrir el monitor Serial.
 
@@ -16,7 +18,7 @@ Conecta el Leonardo por USB y abre el primer ejemplo. Si ya envía estas teclas,
 | Touch capacitivo | Toca y suelta | ↑ |
 | Micrófono | Da una palmada | Espacio |
 
-Cada ejemplo **V9** responde a los cuatro sensores. También puedes usar el teclado o tocar los botones de la pantalla. Primero prueba en silencio. Para escuchar las notas, pulsa **Activar sonido** y usa audífonos para evitar que el micrófono capte los altavoces.
+Cada ejemplo **V10** responde a los cuatro sensores. También puedes usar el teclado o tocar los botones de la pantalla. Primero prueba en silencio. Para escuchar las notas, pulsa **Activar sonido** y usa audífonos para evitar que el micrófono capte los altavoces.
 
 ### 1. Mapa de señales
 
@@ -50,7 +52,15 @@ Pulsa **Activar sonido**. Graba una nota al pasar la columna iluminada. Superpó
 
 <a href="../examples/arduino-escenas/?escena=5" target="_blank" rel="noopener" class="md-button md-button--primary">▶ Abrir Bucle de ocho pasos</a>
 
-[Ver el código compartido de los cinco ejemplos](https://github.com/joseurgilesc/Cuerpo-sensor-y-escena/blob/main/docs/examples/arduino-escenas/sketch.js) · [Consultar el montaje del Leonardo](06b-leonardo-multisensor.md)
+### 6. Marea de luz
+
+Una flor de Fibonacci flota entre corrientes de luz. Haz sombra sobre la LDR para cambiar la paleta. Acércate al ultrasonido para atraer las partículas y lanzar ondas. Toca el sensor capacitivo para abrir la flor y da una palmada para dispersarla.
+
+Pulsa **Activar sonido** y **Grabar bucle** para superponer gestos en ocho pasos de 300 ms. Cada 2,4 segundos vuelven a sonar y a iluminarse. Los contadores solo suman entradas directas. **Detener bucle** borra la secuencia y permite seguir tocando en vivo.
+
+<a href="../examples/arduino-escenas/?escena=6" target="_blank" rel="noopener" class="md-button md-button--primary">▶ Abrir Marea de luz</a>
+
+[Ver el código compartido de los seis ejemplos](https://github.com/joseurgilesc/Cuerpo-sensor-y-escena/blob/main/docs/examples/arduino-escenas/sketch.js) · [Consultar el montaje del Leonardo](06b-leonardo-multisensor.md)
 
 ## 6.1. Conoce el Arduino UNO R3
 
