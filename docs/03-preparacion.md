@@ -7,25 +7,25 @@ Antes de instalar, verifica que dispones de todo el hardware:
 | Elemento | Cantidad | Observaciones |
 | --- | --- | --- |
 | Cámara web | 1 | Integrada en el computador o USB |
-| Arduino (placa) | 1 | <!-- TODO: indicar modelo --> |
+| Arduino Leonardo | 1 | Interfaz multisensor HID V3; UNO/Nano como alternativa Serial |
 | Makey Makey | 1 | Con caimanes y cable USB |
-| Sensores (luz, presión, distancia) | <!-- TODO --> | Según la actividad |
-| Pulsadores y controles físicos | <!-- TODO --> | Según la actividad |
-| Cables USB y de prototipado | <!-- TODO --> | Incluye jumpers |
+| Sensores del montaje Leonardo | 5 | IR, LDR digital, Touch, HC-SR04 y micrófono digital |
+| Pulsadores y controles físicos | Según actividad | Opcionales para prácticas iniciales |
+| Cable USB de datos, protoboard y jumpers | 1 juego | Alimentación en paralelo y señales independientes |
 | Computador | 1 | Ver requisitos en [2.7](02-arquitectura.md#27-requisitos-minimos-del-sistema) |
 | Proyector o pantalla | 1 | Salida visual |
 | Sistema de audio / interfaz | 1 | Salida sonora |
 
 ## 3.2. Versiones de software utilizadas
 
-<!-- TODO: fijar las versiones exactas con las que se probó el sistema -->
+Versiones declaradas en los archivos HTML de los ejemplos publicados; la versión puntual del IDE no fue registrada.
 
 | Software | Versión | Nota |
 | --- | --- | --- |
-| Arduino IDE | <!-- TODO --> | Para cargar el firmware |
-| p5.js | <!-- TODO --> | Visuales en navegador |
-| Tone.js | <!-- TODO --> | Motor de sonido (Web Audio) |
-| ml5.js | <!-- TODO --> | Detección de pose en el navegador |
+| Arduino IDE | 2.x (guía de instalación) | Para cargar el firmware |
+| p5.js | 2.0.3 | Visuales en navegador |
+| Tone.js | 15.1.22 | Motor de sonido (Web Audio) |
+| ml5.js | 1.x (CDN ml5@1) | Detección de pose en el navegador |
 
 !!! warning "Consistencia de versiones"
     Usar siempre la misma versión de cada software durante todo el proyecto. Cambiar de versión a mitad del proceso suele romper la comunicación y dificulta reproducir los resultados.
@@ -38,7 +38,7 @@ La captura usa la **cámara web** del computador, que no requiere controladores 
 2. Incluye la biblioteca **ml5.js** en el sketch (CDN o descarga local).
 3. Autoriza el uso de la cámara cuando el navegador lo solicite.
 
-<!-- TODO: enlazar la versión exacta de ml5.js -->
+La versión mayor declarada en los ejemplos es [ml5.js 1.x](https://unpkg.com/ml5@1/dist/ml5.min.js); el CDN no fija una versión menor exacta.
 
 La configuración completa se documenta en la sección [4. Captura corporal](04-captura-corporal.md).
 
@@ -66,7 +66,7 @@ Arduino IDE es el entorno donde se escribe, compila y carga el firmware en la pl
 ### 3.4.3. Selección de la placa
 
 1. Si tu modelo no aparece por defecto, instálalo desde **Herramientas → Placa → Gestor de placas**.
-2. En **Herramientas → Placa**, selecciona el **modelo exacto** de tu placa (por ejemplo, *Arduino Uno*):
+2. En **Herramientas → Placa**, selecciona el **modelo exacto** de tu placa (*Arduino Leonardo* para el montaje V3; *Arduino Uno* para las prácticas de Serial):
 
 <figure markdown>
 ![Menú Herramientas → Placa con la selección de Arduino Uno](assets/screenshots/arduino-ide-seleccion-placa.png){ width="380" }
@@ -95,7 +95,7 @@ Arduino IDE es el entorno donde se escribe, compila y carga el firmware en la pl
 
 <!-- TODO: indicar librerías adicionales que instalar desde el gestor de librerías -->
 
-Cuando el firmware necesite componentes específicos (sensores, pantallas, etc.), instala las librerías desde **Herramientas → Administrar bibliotecas** (gestor de librerías). Las librerías concretas de cada interfaz se documentan en la sección [5. Arduino e interfaces físicas](06-arduino.md).
+Cuando el firmware necesite componentes específicos (sensores, pantallas, etc.), instala las librerías desde **Herramientas → Administrar bibliotecas** (gestor de librerías). Las librerías concretas de cada interfaz se documentan en la sección [6. Arduino UNO: interfaces físicas y Serial](06-arduino.md) y [6B. Arduino Leonardo](06b-leonardo-multisensor.md). Para V3 se requiere la biblioteca Keyboard y Arduino AVR Boards.
 
 !!! note "Créditos de las imágenes"
     Las capturas de pantalla del Arduino IDE provienen de [Wikimedia Commons](https://commons.wikimedia.org/) y se usan bajo licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es): *Arduino ide v2 blink screenshot* por 松浦知也; *Select Board Arduino Uno* y *Select port arduino uno* por Edwiyanto.
@@ -109,7 +109,7 @@ Cuando el firmware necesite componentes específicos (sensores, pantallas, etc.)
 ## 3.6. Configuración de Tone.js
 
 1. Incluye Tone.js en el sketch (CDN o descarga local).
-2. Inicia el contexto de audio con la primera interacción del usuario (ver [8.12](09-sonido.md#812-configuracion-de-latencia-y-audio)).
+2. Inicia el contexto de audio con la primera interacción del usuario (ver [9.12](09-sonido.md#912-configuracion-de-latencia-y-audio)).
 3. Crea las fuentes de sonido (sintetizadores o samples) y los efectos que usarás.
 4. Crea un sketch base con las pistas preparadas para mapear.
 

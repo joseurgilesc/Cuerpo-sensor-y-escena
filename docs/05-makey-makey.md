@@ -1,4 +1,4 @@
-# 5. Makey Makey
+# 5. Makey Makey: escenas interactivas con teclado HID
 
 Makey Makey convierte el **contacto físico** con objetos conductores en eventos de teclado o mouse. El computador lo reconoce como un dispositivo **HID**, por lo que p5.js puede leerlo directamente sin usar Serial ni programar firmware.
 
@@ -41,7 +41,7 @@ Las entradas frontales más útiles para estos ejercicios son:
     Todos los ejemplos también funcionan con el **teclado del computador**. Esto permite probar primero el comportamiento y luego conectar las mismas teclas al Makey Makey.
 
 !!! tip "Alternativa con sensores físicos"
-    Los mismos ejemplos pueden recibir pulsaciones de un [Arduino Leonardo con cinco sensores](06b-leonardo-multisensor.md) mediante USB HID, sin programas adicionales. Las teclas disponibles son las cuatro flechas y SPACE.
+    Los mismos ejemplos pueden recibir pulsaciones de un [Arduino Leonardo con cinco sensores (V3)](06b-leonardo-multisensor.md) mediante USB HID, sin programas adicionales. Las teclas disponibles son las cuatro flechas y SPACE; W y otras teclas de algunos ejemplos se pueden usar desde el teclado convencional. El micrófono se conecta a D0 y el ultrasónico a D5/D7, con un alcance de 1,5 m.
 
 ## 5.2. Ejemplo 1 — grupos de columnas
 

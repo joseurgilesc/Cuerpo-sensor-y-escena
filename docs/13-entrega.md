@@ -1,6 +1,8 @@
-# 12. Entrega y transferencia
+# 13. Entrega y transferencia
 
-## 12.1. Código fuente
+<a id="121-codigo-fuente"></a>
+
+## 13.1. Código fuente
 
 El código se entrega en el repositorio, organizado por tipo:
 
@@ -9,37 +11,58 @@ El código se entrega en el repositorio, organizado por tipo:
 - Programas puente de comunicación.
 - Implementación avanzada Orbbec + openFrameworks documentada en el repositorio [Danza-Interactiva-Orbecc](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc).
 
-<!-- TODO: listar los archivos definitivos y sus rutas -->
+**Archivos disponibles de Arduino:**
 
-## 12.2. Diagramas electrónicos
+- [Leonardo multisensor V3](descargas/arduino-leonardo/leonardo_multisensor/leonardo_multisensor.ino)
+- [Diagnóstico digital V3](descargas/arduino-leonardo/diagnostico_digital/diagnostico_digital.ino) y [diagnóstico HC-SR04](descargas/arduino-leonardo/diagnostico_hcsr04/diagnostico_hcsr04.ino)
+- [Cinco contactos iniciales](descargas/arduino-leonardo/leonardo_cinco_contactos/leonardo_cinco_contactos.ino)
+- [Prueba PIR (histórica, descartada)](descargas/arduino-leonardo/pir_prueba/pir_prueba.ino)
+- [UNO/Nano Serial](descargas/arduino-leonardo/uno_nano_serial/uno_nano_serial.ino) y [puente Python](descargas/arduino-leonardo/arduino_teclado.py)
+
+**Ejemplos audiovisuales:** [captura corporal web](04-captura-corporal.md) y [escenas controladas con teclado](05-makey-makey.md).
+
+<a id="122-diagramas-electronicos"></a>
+
+## 13.2. Diagramas electrónicos
 
 Diagramas de conexión y pinout de cada interfaz física.
 
-<!-- TODO: enlazar los diagramas definitivos (imágenes o archivos) -->
+- [Mapa oficial Arduino Leonardo](https://docs.arduino.cc/resources/pinouts/A000057-full-pinout.pdf).
+- [Montaje, conexiones y alimentación de los cinco sensores](06b-leonardo-multisensor.md).
+- [Esquema de cuatro teclas para el UNO](assets/arduino-4-teclas.svg) y [mapa UNO](assets/arduino-uno-mapa.svg).
 
-## 12.3. Diagramas de arquitectura
+<a id="123-diagramas-de-arquitectura"></a>
+
+## 13.3. Diagramas de arquitectura
 
 Diagramas del flujo de datos y de las conexiones generales (ver [sección 2](02-arquitectura.md)).
 
-## 12.4. Presets y archivos de ejemplo
+<a id="124-presets-y-archivos-de-ejemplo"></a>
+
+## 13.4. Presets y archivos de ejemplo
 
 - Presets y sketches de sonido (Tone.js).
 - Presets visuales.
 - Ejemplos integrados cuerpo–imagen–sonido.
 
-<!-- TODO: enlazar los archivos definitivos -->
+Consulta los ejemplos web de [secciones 4 y 5](05-makey-makey.md) y el [prototipo avanzado Orbbec](04b-orbbec-openframeworks.md). Los presets independientes adicionales no se han inventariado en este repositorio.
 
-## 12.5. Registro de versiones
+<a id="125-registro-de-versiones"></a>
 
-<!-- TODO: mantener un changelog con las versiones entregadas -->
+## 13.5. Registro de versiones
+
+
 
 | Versión | Fecha | Cambios |
 | --- | --- | --- |
 | 0.1 | 09/2026 | Estructura inicial de la documentación. |
 | 0.2 | 10/2026 | Captura corporal web, Makey Makey y prototipos interactivos. |
 | 0.3 | 11/2026 | Integración avanzada Orbbec + openFrameworks, depth real, silueta y escenas 3D. |
+| 0.4 | 12/2026 | Interfaz Leonardo V3 y diagnóstico: cinco sensores, micrófono D0 por interrupción, ultrasónico estable a 1,5 m, documentación y enlaces actualizados. |
 
-## 12.6. Manual rápido para docentes
+<a id="126-manual-rapido-para-docentes"></a>
+
+## 13.6. Manual rápido para docentes
 
 Un documento breve que permita a un docente, sin perfil técnico:
 
@@ -48,15 +71,19 @@ Un documento breve que permita a un docente, sin perfil técnico:
 3. Lanzar cada prototipo.
 4. Apagarlo y guardarlo.
 
-<!-- TODO: generar el manual rápido a partir de la sección 11 -->
+Guías disponibles: [operación y mantenimiento (12)](12-operacion.md), [Leonardo V3 (6B)](06b-leonardo-multisensor.md) y [ejemplos interactivos (5)](05-makey-makey.md).
 
-## 12.7. Informes mensuales
+<a id="127-informes-mensuales"></a>
+
+## 13.7. Informes mensuales
 
 Registro mensual del avance técnico, alineado con el cronograma (ver [1. Presentación](01-presentacion.md#correspondencia-con-el-cronograma)).
 
 <!-- TODO: enlazar o adjuntar los informes mensuales -->
 
-## 12.8. Evidencias fotográficas y audiovisuales
+<a id="128-evidencias-fotograficas-y-audiovisuales"></a>
+
+## 13.8. Evidencias fotográficas y audiovisuales
 
 - Fotografías del montaje.
 - Videos de funcionamiento de cada prototipo.
@@ -64,19 +91,23 @@ Registro mensual del avance técnico, alineado con el cronograma (ver [1. Presen
 
 <!-- TODO: enlazar las evidencias cuando se publiquen -->
 
-## 12.9. Inventario final de archivos
+<a id="129-inventario-final-de-archivos"></a>
 
-<!-- TODO: listar todos los archivos entregados con su ruta y propósito -->
+## 13.9. Inventario final de archivos
 
-| Archivo / Carpeta | Propósito |
+| Archivo / carpeta verificada | Propósito |
 | --- | --- |
 | `docs/` | Documentación técnica |
-| `arduino/` | Firmware de interfaces |
-| `p5js/` | Visuales y sonido (p5.js + Tone.js) |
-| `presets/`, `ejemplos/` | Presets y ejemplos |
-| `diagramas/` | Diagramas |
+| `docs/descargas/arduino-leonardo/` | Seis sketches .ino y puente Python |
+| `docs/examples/` | 17 ejemplos web publicados: captura corporal, pintura y ocho escenas de teclado |
+| `docs/assets/` | Diagramas, logotipos, fotografías y capturas |
+| `mkdocs.yml` | Configuración y navegación del sitio |
+| `.github/workflows/` | Publicación automática |
+| [Danza-Interactiva-Orbecc](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc) | Repositorio separado: desarrollo Orbbec + openFrameworks |
 
-## 12.10. Acta de entrega y validación final
+<a id="1210-acta-de-entrega-y-validacion-final"></a>
+
+## 13.10. Acta de entrega y validación final
 
 La entrega se considera completa cuando:
 
@@ -86,4 +117,4 @@ La entrega se considera completa cuando:
 - [ ] El equipo docente puede montar y operar el sistema con el manual.
 - [ ] Se firmó el acta de entrega y validación final.
 
-<!-- TODO: adjuntar el acta firmada cuando exista -->
+**Pendientes de cierre:** adjuntar informes mensuales, evidencias físicas del montaje Leonardo V3 y acta firmada cuando estén disponibles. La publicación del firmware no sustituye la aceptación física y documental del proyecto.

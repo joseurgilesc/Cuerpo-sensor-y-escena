@@ -266,7 +266,7 @@ El elemento central es `OrbbecAdapter`, que se encuentra en:
 
 ---
 
-# 4B.2. Entorno probado en el proyecto
+## 4B.2. Entorno probado en el proyecto
 
 La implementación actual fue desarrollada y compilada en **Linux** con openFrameworks.
 
@@ -293,9 +293,9 @@ La aplicación utiliza además:
 
 ---
 
-# 4B.3. Instalación de openFrameworks
+## 4B.3. Instalación de openFrameworks
 
-## Linux
+### Linux
 
 1. Descarga openFrameworks desde:
 
@@ -334,7 +334,7 @@ En particular:
 
 ---
 
-# 4B.4. Instalar Orbbec SDK
+## 4B.4. Instalar Orbbec SDK
 
 La implementación usa Orbbec SDK con la API C++:
 
@@ -350,7 +350,7 @@ Referencias:
 - [Orbbec SDK v2](https://orbbec.github.io/OrbbecSDK_v2/)
 - [Repositorio oficial](https://github.com/orbbec/OrbbecSDK_v2)
 
-## Verificación previa
+### Verificación previa
 
 Antes de compilar la aplicación:
 
@@ -365,7 +365,7 @@ Antes de compilar la aplicación:
 
 ---
 
-# 4B.5. Cómo inicializa la cámara el proyecto real
+## 4B.5. Cómo inicializa la cámara el proyecto real
 
 `OrbbecAdapter::setupCamera()` crea un `ob::Pipeline`.
 
@@ -405,7 +405,7 @@ Esto es fundamental porque permite que un punto detectado en la imagen RGB pueda
 
 ---
 
-# 4B.6. Color + profundidad alineada D2C
+## 4B.6. Color + profundidad alineada D2C
 
 Cada frame entrega dos flujos:
 
@@ -444,7 +444,7 @@ Este mecanismo permite que las escenas accedan al mapa de profundidad sin depend
 
 ---
 
-# 4B.7. Detector de pose: MediaPipe como proceso separado
+## 4B.7. Detector de pose: MediaPipe como proceso separado
 
 Una decisión importante del proyecto es **no ejecutar MediaPipe directamente dentro del hilo principal de openFrameworks**.
 
@@ -495,7 +495,7 @@ Este diseño desacopla el procesamiento de pose del renderer de openFrameworks.
 
 ---
 
-# 4B.8. Instalar MediaPipe para el detector
+## 4B.8. Instalar MediaPipe para el detector
 
 El script `run.sh` del proyecto documenta una condición importante:
 
@@ -525,7 +525,7 @@ escuchando en 127.0.0.1:5005
 
 ---
 
-# 4B.9. Arranque automatizado del sistema
+## 4B.9. Arranque automatizado del sistema
 
 El proyecto incluye:
 
@@ -558,7 +558,7 @@ Esto simplifica mucho la operación en ensayo o escena.
 
 ---
 
-# 4B.10. De 33 landmarks a 18 joints
+## 4B.10. De 33 landmarks a 18 joints
 
 MediaPipe entrega 33 landmarks.
 
@@ -590,7 +590,7 @@ a partir de puntos medios.
 
 ---
 
-# 4B.11. Profundidad Z real para cada articulación
+## 4B.11. Profundidad Z real para cada articulación
 
 La diferencia clave respecto a webcam + ml5.js es que aquí Z proviene del depth real.
 
@@ -632,7 +632,7 @@ Así, el cuerpo deja de ser solamente una figura plana y pasa a tener un paráme
 
 ---
 
-# 4B.12. Suavizado y estabilidad corporal
+## 4B.12. Suavizado y estabilidad corporal
 
 La posición de cada joint se suaviza temporalmente:
 
@@ -659,7 +659,7 @@ setConfidenceThreshold(...)
 
 ---
 
-# 4B.13. DepthStore: silueta real del cuerpo
+## 4B.13. DepthStore: silueta real del cuerpo
 
 Una de las mejoras más importantes respecto a trabajar únicamente con joints es `DepthStore`.
 
@@ -693,7 +693,7 @@ Esto permite obtener una **silueta real basada en depth**, en lugar de aproximar
 
 ---
 
-# 4B.14. Contorno corporal
+## 4B.14. Contorno corporal
 
 `DepthStore::contourPoints()` identifica las celdas de borde de la silueta.
 
@@ -707,7 +707,7 @@ El commit correspondiente documenta esta corrección:
 
 ---
 
-# 4B.15. Ajustar el umbral de silueta
+## 4B.15. Ajustar el umbral de silueta
 
 Durante la ejecución:
 
@@ -741,7 +741,7 @@ Silueta: 2500 mm
 
 ---
 
-# 4B.16. Persistencia del umbral
+## 4B.16. Persistencia del umbral
 
 Al cerrar la aplicación se guarda:
 
@@ -763,7 +763,7 @@ Esto permite conservar la calibración entre sesiones.
 
 ---
 
-# 4B.17. Escenas que utilizan profundidad real
+## 4B.17. Escenas que utilizan profundidad real
 
 La implementación ya no se limita a una prueba técnica.
 
@@ -771,7 +771,7 @@ Existen escenas que utilizan el depth y/o la silueta corporal.
 
 Entre las más relevantes:
 
-## BodySilhouetteScene
+### BodySilhouetteScene
 
 - utiliza la silueta real del cuerpo;
 - genera partículas dentro de la figura;
@@ -779,34 +779,34 @@ Entre las más relevantes:
 
 [Ver código](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/src/scenes/BodySilhouetteScene.cpp)
 
-## BodyContourPaintScene
+### BodyContourPaintScene
 
 - obtiene puntos del contorno real;
 - genera pintura/partículas desde los bordes corporales.
 
 [Ver código](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/src/scenes/BodyContourPaintScene.cpp)
 
-## SilhouetteDepthTunnelScene
+### SilhouetteDepthTunnelScene
 
 - utiliza la silueta como base de un túnel visual;
 - integra profundidad con representación espacial.
 
 [Ver código](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/src/scenes/SilhouetteDepthTunnelScene.cpp)
 
-## VolumetricLatticeScene
+### VolumetricLatticeScene
 
 - construye una escena volumétrica;
 - incorpora profundidad, estructura espacial y glow.
 
 [Ver código](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/src/scenes/VolumetricLatticeScene.cpp)
 
-## VoxelFluidDisruptionScene
+### VoxelFluidDisruptionScene
 
 - explora una respuesta volumétrica tipo fluido/voxel.
 
 [Ver código](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/src/scenes/VoxelFluidDisruptionScene.cpp)
 
-## DepthKineticVortexScene
+### DepthKineticVortexScene
 
 - transforma datos corporales/depth en movimiento vorticial.
 
@@ -814,7 +814,7 @@ Entre las más relevantes:
 
 ---
 
-# 4B.18. Escenas 2D y escenas volumétricas 3D
+## 4B.18. Escenas 2D y escenas volumétricas 3D
 
 El port desarrollado para Orbbec incorporó:
 
@@ -829,7 +829,7 @@ El sistema ya supera, por tanto, la etapa de “leer profundidad”: la profundi
 
 ---
 
-# 4B.19. Mapping corporal
+## 4B.19. Mapping corporal
 
 La aplicación utiliza un motor de mappings.
 
@@ -862,7 +862,7 @@ cadera X → desplazamiento
 
 ---
 
-# 4B.20. OSC
+## 4B.20. OSC
 
 El proyecto incluye `ofxOsc` y una arquitectura dedicada de OSC:
 
@@ -885,7 +885,7 @@ OSC puede utilizarse para:
 
 ---
 
-# 4B.21. MIDI
+## 4B.21. MIDI
 
 El proyecto también utiliza:
 
@@ -907,7 +907,7 @@ El sistema incorpora además configuración persistente mediante JSON.
 
 ---
 
-# 4B.22. UI con ofxImGui
+## 4B.22. UI con ofxImGui
 
 La interfaz gráfica utiliza:
 
@@ -927,7 +927,7 @@ La UI está pensada como una interfaz de operación del sistema, no únicamente 
 
 ---
 
-# 4B.23. Ciclo principal en openFrameworks
+## 4B.23. Ciclo principal en openFrameworks
 
 La estructura sigue el patrón habitual:
 
@@ -963,7 +963,7 @@ Esto mantiene separadas:
 
 ---
 
-# 4B.24. Atajos útiles de la aplicación
+## 4B.24. Atajos útiles de la aplicación
 
 Entre los controles implementados:
 
@@ -986,7 +986,7 @@ Entre los controles implementados:
 
 ---
 
-# 4B.25. Prueba mínima recomendada
+## 4B.25. Prueba mínima recomendada
 
 Antes de trabajar con las escenas complejas:
 
@@ -1003,9 +1003,9 @@ Antes de trabajar con las escenas complejas:
 
 ---
 
-# 4B.26. Diagnóstico de errores
+## 4B.26. Diagnóstico de errores
 
-## No hay cámara
+### No hay cámara
 
 Revisar:
 
@@ -1015,7 +1015,7 @@ Revisar:
 - permisos;
 - Orbbec Viewer.
 
-## Hay color pero no profundidad
+### Hay color pero no profundidad
 
 Revisar:
 
@@ -1024,7 +1024,7 @@ Revisar:
 - compatibilidad D2C;
 - modelo/firmware.
 
-## Hay cámara pero no skeleton
+### Hay cámara pero no skeleton
 
 Comprobar primero:
 
@@ -1045,11 +1045,11 @@ detector.log
 app.log
 ```
 
-## MediaPipe no instala
+### MediaPipe no instala
 
 Usar Python 3.12 en un entorno virtual.
 
-## La silueta incluye demasiado fondo
+### La silueta incluye demasiado fondo
 
 Disminuir:
 
@@ -1059,11 +1059,11 @@ silhouetteThreshold
 
 con `,`.
 
-## La silueta corta partes del cuerpo
+### La silueta corta partes del cuerpo
 
 Aumentar el threshold con `.`.
 
-## El contorno vibra
+### El contorno vibra
 
 La implementación aplica:
 
@@ -1075,9 +1075,9 @@ Si todavía existe ruido, revisar iluminación, rango y superficie del fondo.
 
 ---
 
-# 4B.27. Ruta didáctica propuesta
+## 4B.27. Ruta didáctica propuesta
 
-## Ejercicio 1 — Depth como dato
+### Ejercicio 1 — Depth como dato
 
 Observar la distancia del cuerpo.
 
@@ -1085,7 +1085,7 @@ Observar la distancia del cuerpo.
 Z → tamaño
 ```
 
-## Ejercicio 2 — Zona espacial
+### Ejercicio 2 — Zona espacial
 
 ```text
 cerca → respuesta A
@@ -1093,7 +1093,7 @@ medio → respuesta B
 lejos → respuesta C
 ```
 
-## Ejercicio 3 — Joint XYZ
+### Ejercicio 3 — Joint XYZ
 
 Elegir una articulación y mapear:
 
@@ -1103,15 +1103,15 @@ Y → color
 Z → escala
 ```
 
-## Ejercicio 4 — Silueta
+### Ejercicio 4 — Silueta
 
 Utilizar `DepthStore::isBody()` para llenar solamente el cuerpo.
 
-## Ejercicio 5 — Contorno
+### Ejercicio 5 — Contorno
 
 Utilizar `contourPoints()` para generar elementos desde el límite corporal.
 
-## Ejercicio 6 — Escena volumétrica
+### Ejercicio 6 — Escena volumétrica
 
 Transformar profundidad en:
 
@@ -1124,7 +1124,7 @@ Transformar profundidad en:
 
 ---
 
-# 4B.28. Evolución real del desarrollo
+## 4B.28. Evolución real del desarrollo
 
 El historial del repositorio documenta una progresión clara:
 
@@ -1174,34 +1174,34 @@ Pulido estético:
 
 ---
 
-# 4B.29. Archivos clave del repositorio
+## 4B.29. Archivos clave del repositorio
 
-## Captura y tracking
+### Captura y tracking
 
 - [OrbbecAdapter.cpp](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/src/adapters/kinect/OrbbecAdapter.cpp)
 - [OrbbecAdapter.h](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/src/adapters/kinect/OrbbecAdapter.h)
 - [pose_detector.py](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/pose_detector.py)
 - [DepthStore.h](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/src/input/sensors/DepthStore.h)
 
-## Aplicación
+### Aplicación
 
 - [ofApp.cpp](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/src/ofApp.cpp)
 - [ofApp.h](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/src/ofApp.h)
 - [run.sh](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/run.sh)
 
-## Configuración
+### Configuración
 
 - [kinect-mappings.json](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/config/kinect-mappings.json)
 - [sequence.json](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/config/sequence.json)
 - [midi.json](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/config/midi.json)
 
-## Addons
+### Addons
 
 - [addons.make](https://github.com/joseurgilesc/Danza-Interactiva-Orbecc/blob/main/addons.make)
 
 ---
 
-# 4B.30. Resultado alcanzado
+## 4B.30. Resultado alcanzado
 
 La integración Orbbec del proyecto ya permite:
 
@@ -1225,7 +1225,7 @@ Esto permite considerar la integración Orbbec + openFrameworks como una **imple
 
 ---
 
-# 4B.31. Pruebas reales del sistema — noviembre de 2026
+## 4B.31. Pruebas reales del sistema — noviembre de 2026
 
 Las siguientes capturas corresponden a pruebas reales del sistema realizadas con **Orbbec Gemini 2 + openFrameworks**. En ellas se observa la interfaz de operación, el tracking corporal y distintas escenas generativas vinculadas al movimiento.
 

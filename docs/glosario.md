@@ -22,6 +22,11 @@ Definiciones breves de los términos usados a lo largo de la documentación. Est
 - **Ruido**: variaciones no deseadas de la señal que deben filtrarse para obtener lecturas estables.
 - **Pinout**: esquema que indica la función de cada pin o conexión de un dispositivo.
 
+- **Histéresis**: diferencia entre umbrales de activación y liberación para reducir oscilaciones. En Leonardo V3: 150/160 cm.
+- **Interrupción externa**: evento eléctrico en un pin que ejecuta una rutina breve para registrar un cambio sin esperar en el programa principal. En V3 se usa para DO del micrófono (D0) y ECHO ultrasónico (D7).
+- **DO / AO**: salida digital por umbral / salida analógica continua de un módulo de sensor.
+- **Entrada flotante**: entrada sin referencia eléctrica estable; puede provocar activaciones falsas. INPUT_PULLUP fija un estado HIGH cuando no hay señal externa compatible.
+
 ## Comunicación
 
 - **Serial**: protocolo de comunicación punto a punto entre el microcontrolador y el computador a través de un puerto (USB o serie).

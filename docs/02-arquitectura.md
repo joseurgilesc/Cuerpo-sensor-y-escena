@@ -44,7 +44,8 @@ El hardware se organiza en tres vías de entrada complementarias:
 | --- | --- | --- |
 | Cámara web | Posición de articulaciones (X, Y) | USB |
 | Orbbec RGB-D | Profundidad, distancia, X/Y/Z, nube de puntos | USB 3.0 |
-| Arduino + sensores | Niveles de luz, presión, distancia; pulsadores | USB |
+| Arduino UNO + sensores | Valores continuos/discretos | USB/Serial |
+| Arduino Leonardo + cinco sensores (V3) | Flechas y SPACE según estímulo físico | USB HID |
 | Makey Makey | Contacto convertido en teclas o clics | USB (HID) |
 | Computador | Procesamiento y salida | — |
 | Proyector / pantalla | Salida visual | HDMI/VGA |
@@ -67,7 +68,8 @@ Cada programa cumple un rol específico en la cadena:
 | Orbbec SDK | Capturar color y profundidad RGB-D | Cámara Orbbec | Frames de color/profundidad y datos 3D |
 | openFrameworks | Procesar profundidad y construir interacción escénica | Orbbec SDK / C++ | Imagen, geometría, OSC y visuales |
 | ml5.js | Detectar la pose (articulaciones) desde el video | Cámara web | Coordenadas |
-| Arduino IDE (firmware) | Leer sensores y enviar valores | Sensores | Serial |
+| Firmware Arduino UNO | Leer sensores y enviar valores | Sensores | Serial |
+| Firmware Arduino Leonardo V3 | Leer cinco sensores y convertir estímulos en teclas | IR, LDR, Touch, HC-SR04, micrófono | USB HID |
 | Makey Makey | Emular teclado o mouse mediante USB HID | Contacto físico | Teclas / clics |
 | p5.js | Generar visuales a partir de datos | OSC / Serial / teclado / mouse | Imagen |
 | Tone.js | Generar y controlar sonido | Eventos y datos | Audio |
@@ -82,7 +84,7 @@ Tres formas de comunicación conviven en el sistema, cada una para una tarea:
 | --- | --- | --- |
 | **Serial** | Arduino → computador | Simple, directo, sin red |
 | **OSC** | Datos entre aplicaciones | Mensajes tipados, flexible, en red |
-| **HID** | Makey Makey → computador | Plug-and-play; funciona como teclado o mouse |
+| **HID** | Makey Makey o Leonardo → computador | Plug-and-play; funciona como teclado o mouse |
 
 La elección depende de qué dispositivo se conecta con qué programa (ver [sección 7](07-comunicacion.md)).
 
@@ -96,9 +98,13 @@ Ruta típica de un dato desde el cuerpo hasta la escena:
 4. **Visuales** (p5.js) → reciben el mensaje y modifican un parámetro.
 5. **OSC** → el mismo dato (o uno derivado) controla Tone.js para generar sonido.
 
-En paralelo, la ruta de Arduino sigue:
+En paralelo, la ruta de Arduino UNO puede seguir:
 
 **sensor → Arduino → Serial → computador → visual/sonido**
+
+El [Leonardo multisensor V3](06b-leonardo-multisensor.md) proporciona otra ruta directa:
+
+**sensor → Leonardo → USB HID (flechas / SPACE) → p5.js / Tone.js → imagen y sonido**
 
 Y una ruta con Makey Makey puede ser:
 
@@ -129,7 +135,8 @@ Esta última ruta es especialmente útil para ejercicios de iniciación, instala
 | openFrameworks | Funcional | Integración C++ con Orbbec, UI, mappings, OSC y MIDI. |
 | MediaPipe PoseLandmarker | Funcional | 33 landmarks; adaptados a 18 joints con Z real. |
 | Makey Makey | Funcional | Ejemplos interactivos documentados. |
-| Arduino | En desarrollo | Falta consolidar firmware, pinouts y pruebas finales. |
+| Arduino Leonardo V3 | Prueba funcional inicial | Cinco sensores conectados; aceptación prolongada en escena pendiente. Firmware y pinout publicados. |
+| Arduino UNO / Nano clásico | Ruta alternativa documentada | Serial + puente para teclado; no equivale al firmware HID del Leonardo. |
 | p5.js | Funcional | Visuales generativos y ejemplos publicados. |
 | Tone.js | Funcional | Integración sonora en prototipos web. |
 

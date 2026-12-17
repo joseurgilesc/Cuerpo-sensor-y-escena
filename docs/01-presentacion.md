@@ -89,13 +89,13 @@ El **diseño pedagógico** —contenidos, actividades, rúbricas y seguimiento�
 
 ## 1.5. Componentes generales del sistema
 
-El sistema se compone de cuatro bloques que se detallan en la sección [2. Arquitectura general](02-arquitectura.md):
+El sistema se compone de cinco bloques que se detallan en la sección [2. Arquitectura general](02-arquitectura.md):
 
 | Bloque | Componentes | Función |
 | --- | --- | --- |
 | Captura corporal | Webcam + ml5.js | Detectar el cuerpo con machine learning y convertirlo en datos de articulaciones. |
 | Captura avanzada | Orbbec + openFrameworks | Incorporar profundidad real, coordenadas 3D y nubes de puntos en prototipos escénicos. |
-| Interfaces físicas | Arduino + sensores, Makey Makey | Leer luz, presión, movimiento, distancia o contacto. |
+| Interfaces físicas | Arduino UNO y Leonardo, sensores y Makey Makey | Leer luz, proximidad, contacto, distancia y sonido; convertir datos en eventos HID o Serial. |
 | Visuales generativos | p5.js | Generar imagen a partir de los datos. |
 | Sonido interactivo | Tone.js (en p5.js) | Generar y controlar sonido a partir de los datos. |
 
@@ -135,32 +135,29 @@ Los términos técnicos usados en esta documentación están definidos en el [Gl
 
 El repositorio [github.com/joseurgilesc/Cuerpo-sensor-y-escena](https://github.com/joseurgilesc/Cuerpo-sensor-y-escena) organiza el proyecto de la siguiente manera:
 
-<!-- TODO: confirmar y completar la estructura real de carpetas cuando existan los archivos de código -->
+La estructura verificada en el repositorio de documentación y ejemplos es:
 
 ```
 Cuerpo-sensor-y-escena/
-├── docs/                  # Documentación técnica (MkDocs, este sitio)
-├── mkdocs.yml             # Configuración del sitio
-├── arduino/               # Firmware de las interfaces físicas
-├── p5js/                  # Visuales y sonido en el navegador (p5.js + Tone.js)
-├── diagramas/             # Diagramas de conexión y arquitectura
-├── presets/               # Presets reutilizables
-├── ejemplos/              # Ejemplos cuerpo–imagen, sensor–sonido, etc.
-└── .github/workflows/     # Publicación del sitio en GitHub Pages
+├── docs/                          # Páginas MkDocs
+│   ├── assets/                    # Diagramas, imágenes y capturas
+│   ├── descargas/arduino-leonardo/  # Sketches .ino y puente Python
+│   └── examples/                  # Ejemplos web p5.js, ml5.js y Tone.js
+├── mkdocs.yml                     # Configuración y navegación
+└── .github/workflows/             # Publicación en GitHub Pages
 ```
 
 ## 1.9. Código, ejemplos y presets disponibles
 
-El repositorio incluye, en la medida en que avanza el cronograma:
+El repositorio incluye:
 
-- **Código base de Arduino** para leer sensores y enviar datos.
+- **Firmware Arduino Leonardo V3** y sketches de diagnóstico, junto con la alternativa Serial para UNO/Nano ([sección 6B](06b-leonardo-multisensor.md)).
 - **Aplicaciones de visual** en p5.js.
 - **Sketches de sonido con Tone.js** para mapeo de gestos y sensores.
-- **Presets** de mapeo reutilizables.
+- **Propuestas de mapeo** reutilizables documentadas en las guías.
 - **Ejemplos integrados** (cuerpo–imagen, sensor–sonido, cuerpo–imagen–sonido).
 
-!!! note "Pendiente de datos del ingeniero"
-    La lista exacta de archivos, sus nombres y las versiones se completa en la sección [13. Entrega y transferencia](13-entrega.md) conforme se desarrollan los prototipos.
+Consulta el [inventario de entrega y registro de versiones](13-entrega.md), que distingue los archivos disponibles de las evidencias aún pendientes.
 
 ## Correspondencia con el cronograma
 

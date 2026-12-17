@@ -1,6 +1,8 @@
-# 9. Prototipos integrados
+# 10. Prototipos integrados
 
-## 9.1. Metodología de prototipado
+<a id="91-metodologia-de-prototipado"></a>
+
+## 10.1. Metodología de prototipado
 
 Cada prototipo se construye en ciclos cortos:
 
@@ -11,35 +13,47 @@ Cada prototipo se construye en ciclos cortos:
 
 Un prototipo mínimo viable es preferible a un sistema completo y frágil.
 
-## 9.2. Prototipo cuerpo–imagen
+<a id="92-prototipo-cuerpoimagen"></a>
+
+## 10.2. Prototipo cuerpo–imagen
 
 - **Entrada**: posición de una articulación (mano).
 - **Salida**: una forma en pantalla.
 - **Mapeo**: X→posición horizontal, Y→posición vertical, Z→escala.
 
-Ver [ejemplo en la sección 7](08-visuales.md#711-ejemplo-cuerpoimagen).
+Ver [ejemplo en la sección 8](08-visuales.md#811-ejemplo-cuerpoimagen).
 
-## 9.3. Prototipo sensor–sonido
+<a id="93-prototipo-sensorsonido"></a>
+
+## 10.3. Prototipo sensor–sonido
+
+**Montaje disponible:** [Leonardo V3](06b-leonardo-multisensor.md) con micrófono (D0) para disparar SPACE por aplausos, y cuatro flechas asociadas a IR, LDR, Touch y ultrasonido. Se puede aplicar al crecimiento de partículas, a las fuentes de partículas o a otras escenas que acepten esas teclas.
 
 - **Entrada**: un sensor (luz o distancia).
 - **Salida**: un parámetro sonoro (filtro o volumen).
 - **Mapeo**: valor del sensor → parámetro de Tone.js.
 
-Ver [ejemplo en la sección 8](09-sonido.md#810-ejemplo-sensorsonido).
+Ver [ejemplo en la sección 9](09-sonido.md#910-ejemplo-sensorsonido).
 
-## 9.4. Prototipo cuerpo–sonido
+<a id="94-prototipo-cuerposonido"></a>
+
+## 10.4. Prototipo cuerpo–sonido
 
 - **Entrada**: altura y posición lateral de la mano.
 - **Salida**: filtro y panorámica.
 - **Mapeo**: altura→filtro, X→panorámica.
 
-## 9.5. Prototipo sensor–imagen
+<a id="95-prototipo-sensorimagen"></a>
+
+## 10.5. Prototipo sensor–imagen
 
 - **Entrada**: luz y distancia.
 - **Salida**: color y escala.
 - **Mapeo**: luz→color, distancia→escala.
 
-## 9.6. Prototipo cuerpo–imagen–sonido
+<a id="96-prototipo-cuerpoimagensonido"></a>
+
+## 10.6. Prototipo cuerpo–imagen–sonido
 
 Integra las dos salidas:
 
@@ -49,7 +63,9 @@ Integra las dos salidas:
 
 Este es el prototipo central del proyecto y base del [Módulo 5] de Classroom.
 
-## 9.7. Mapeos expresivos para danza
+<a id="97-mapeos-expresivos-para-danza"></a>
+
+## 10.7. Mapeos expresivos para danza
 
 Para danza, prioriza relaciones que el cuerpo entienda de forma natural:
 
@@ -58,25 +74,33 @@ Para danza, prioriza relaciones que el cuerpo entienda de forma natural:
 - **Agacharse/levantarse** → filtro o brillo.
 - **Silencio/quietud** → estado base o respiración del sistema.
 
-## 9.8. Configuración para aula
+<a id="98-configuracion-para-aula"></a>
+
+## 10.8. Configuración para aula
 
 - Espacio acotado y bien iluminado.
 - Una sola estación de prueba con instrucciones claras.
 - Presets guardados para reproducir la demo rápidamente.
 
-## 9.9. Configuración para ensayo
+<a id="99-configuracion-para-ensayo"></a>
+
+## 10.9. Configuración para ensayo
 
 - Área de actuación marcada y calibrada.
 - Latencia baja para que la respuesta sea inmediata.
 - Registro de los ajustes que se modifican en cada ensayo.
 
-## 9.10. Configuración para escena
+<a id="910-configuracion-para-escena"></a>
 
-- Comprobación previa con la [lista de verificación](12-operacion.md#112-lista-de-verificacion-antes-de-una-sesion).
-- Plan de contingencia ante fallos (ver [11.8](12-operacion.md#118-recuperacion-ante-fallos)).
+## 10.10. Configuración para escena
+
+- Comprobación previa con la [lista de verificación](12-operacion.md#122-lista-de-verificacion-antes-de-una-sesion).
+- Plan de contingencia ante fallos (ver [12.8](12-operacion.md#128-recuperacion-ante-fallos)).
 - Iluminación y fondo que no interfieran con la detección de pose.
 
-## 9.11. Prototipos avanzados con Orbbec + openFrameworks
+<a id="911-prototipos-avanzados-con-orbbec-openframeworks"></a>
+
+## 10.11. Prototipos avanzados con Orbbec + openFrameworks
 
 La ruta avanzada del proyecto ya dispone de una implementación funcional basada en profundidad real:
 
@@ -97,10 +121,15 @@ Ejemplos implementados en el repositorio [Danza-Interactiva-Orbecc](https://gith
 
 Consulta el tutorial y la arquitectura real en [4B. Captura de profundidad: Orbbec + openFrameworks](04b-orbbec-openframeworks.md).
 
-## 9.12. Descarga de código, presets y ejemplos
+<a id="912-descarga-de-codigo-presets-y-ejemplos"></a>
+
+## 10.12. Descarga de código, presets y ejemplos
 
 Todo el material se aloja en el repositorio:
 
 - [github.com/joseurgilesc/Cuerpo-sensor-y-escena](https://github.com/joseurgilesc/Cuerpo-sensor-y-escena)
 
-<!-- TODO: enlazar cada carpeta (arduino/, p5js/, presets/, ejemplos/) cuando exista -->
+- [Ejemplos web de captura corporal](04-captura-corporal.md).
+- [Ocho escenas interactivas con teclado/Makey Makey/Leonardo](05-makey-makey.md).
+- [Firmware Leonardo V3, diagnósticos y alternativa UNO/Nano](06b-leonardo-multisensor.md).
+- [Prototipo Orbbec + openFrameworks](04b-orbbec-openframeworks.md) y su repositorio de desarrollo.

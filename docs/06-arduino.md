@@ -1,4 +1,4 @@
-# 6. Arduino e interfaces físicas
+# 6. Arduino UNO: interfaces físicas y Serial
 
 > **Meta práctica:** crear un instrumento físico que transforme gestos o contactos en letras (**A, S, D, F**) para controlar imagen y sonido, como con Makey Makey.
 
@@ -278,7 +278,7 @@ Un **sensor LDR** requiere normalmente divisor de tensión; un **FSR** necesita 
 
 ---
 
-## 6.10. Cinco sensores sencillos para *Cuerpo, sensor y escena*
+## 6.10. Cinco dispositivos de iniciación para Arduino UNO
 
 Elige primero **una acción expresiva** (tocar, acercar la mano, mover una perilla, iluminar un objeto) y después el sensor. Para comenzar recomendamos los cinco siguientes:
 

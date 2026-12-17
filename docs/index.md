@@ -10,7 +10,7 @@ Este sitio reúne la **documentación técnica** del proyecto «Cuerpo, sensor y
 
 - **Captura corporal** mediante la cámara web y ml5.js.
 - **Captura de profundidad 3D** mediante cámaras Orbbec y openFrameworks como ruta avanzada.
-- **Interfaces físicas** construidas con Arduino y sensores (luz, presión, movimiento, distancia).
+- **Interfaces físicas** construidas con Arduino UNO y Leonardo, Makey Makey y sensores (luz, proximidad, contacto, distancia y sonido).
 - **Visuales generativos** programados en p5.js.
 - **Sonido interactivo** generado con Tone.js, integrado en el mismo sketch que p5.js.
 
@@ -18,18 +18,19 @@ El resultado es un sistema que transforma gesto, movimiento y presencia física 
 
 ## Cómo está organizada esta documentación
 
-La documentación se estructura en trece secciones que siguen el ciclo de vida del proyecto, desde su presentación hasta la entrega y transferencia:
+La documentación se estructura en trece secciones principales y dos secciones complementarias que siguen el ciclo de vida del proyecto, desde su presentación hasta la entrega y transferencia:
 
 | # | Sección | Qué responde |
 | --- | --- | --- |
 | 1 | Presentación del sistema | Qué es, para quién y qué componentes lo integran. |
 | 2 | Arquitectura general | Cómo fluye el dato desde el cuerpo hasta la imagen y el sonido. |
 | 3 | Preparación del entorno | Cómo instalar y configurar todo el software necesario. |
-| 4 | Captura corporal | Cómo funciona la captura con la cámara web y ml5.js. |
-| 4B | Orbbec + openFrameworks | Cómo instalar, verificar e integrar captura de profundidad 3D. |
-| 5 | Makey Makey | Cómo convertir contacto físico en eventos de teclado para p5.js y Tone.js. |
-| 6 | Arduino e interfaces físicas | Cómo construir y leer los sensores físicos. |
-| 7 | Comunicación hardware–software | Cómo viaja el dato por Serial y OSC. |
+| 4 | Captura corporal: cámara web y ml5.js | Cómo funciona la captura con la cámara web y ml5.js. |
+| 4B | Captura de profundidad: Orbbec + openFrameworks | Cómo instalar, verificar e integrar captura de profundidad 3D. |
+| 5 | Makey Makey: escenas interactivas con teclado HID | Ejemplos audiovisuales controlados con teclado, Makey Makey o Leonardo. |
+| 6 | Arduino UNO: interfaces físicas y Serial | Cómo construir y leer sensores mediante Serial. |
+| 6B | Arduino Leonardo: teclado multisensor | Cómo montar cinco sensores y controlar las escenas mediante USB HID. |
+| 7 | Comunicación entre hardware y software | Cómo viajan los datos mediante Serial, OSC y HID. |
 | 8 | Visuales generativos | Cómo convertir datos en comportamiento visual. |
 | 9 | Integración sonora | Cómo generar sonido con Tone.js desde el cuerpo y los sensores. |
 | 10 | Prototipos integrados | Ejemplos completos que combinan los sistemas. |
@@ -37,7 +38,7 @@ La documentación se estructura en trece secciones que siguen el ciclo de vida d
 | 12 | Operación y mantenimiento | Cómo montar, encender, apagar y conservar el sistema. |
 | 13 | Entrega y transferencia | Qué se entrega y cómo se transfiere al equipo docente. |
 
-**Práctica de hardware:** [Arduino Leonardo como teclado multisensor (6B)](06b-leonardo-multisensor.md): cinco sensores, conexiones, calibración y sketches descargables para controlar las escenas de Makey Makey.
+**Práctica de hardware:** [Arduino Leonardo como teclado multisensor (6B)](06b-leonardo-multisensor.md): versión V3 de cinco sensores, conexiones, calibración, interrupciones y sketches descargables para controlar las escenas de Makey Makey.
 
 ## Relación con Google Classroom
 

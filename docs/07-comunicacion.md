@@ -22,7 +22,7 @@ Serial es el canal de datos entre Arduino y el computador. **No es lo mismo que 
 
 Para trabajar con **p5.js / Tone.js** en el navegador, Makey Makey puede escucharse con `keydown` y `keyup`. Arduino UNO puede incorporarse por Web Serial en navegadores compatibles, con permiso del usuario, o mediante un puente que reenvíe sus mensajes. El Monitor serie y otro programa normalmente no pueden abrir el mismo puerto simultáneamente.
 
-Para una aplicación directa de HID, consulta la [práctica de Leonardo con IR, LDR, Touch, micrófono y ultrasonido](06b-leonardo-multisensor.md). Los ejemplos de Makey Makey reciben las cinco teclas sin utilizar Serial.
+Para una aplicación directa de HID, consulta la [práctica de Leonardo con IR, LDR, Touch, micrófono y ultrasonido](06b-leonardo-multisensor.md). Los ejemplos de Makey Makey reciben las cinco teclas sin utilizar Serial. El montaje V3 usa D0 (micrófono) y D7 (ECHO) con interrupciones; el USB del Leonardo se mantiene disponible para programación y monitor USB.
 
 ### Ejemplo mínimo de teclado en una página web
 
@@ -44,7 +44,7 @@ window.addEventListener('keyup', (e) => {
 ~~~
 
 !!! tip "Integración recomendada"
-    Usa **Makey Makey para eventos discretos** (tocar/soltar) y **Arduino para sensores continuos** (distancia, presión o luz). No necesitas conectar físicamente ambas placas para controlarlas desde la misma escena. Si conectas `KEY_OUT` de Makey Makey al UNO, solo obtendrás una señal general de que se activó alguna tecla; **no la identidad de cada letra**.
+    Usa **Makey Makey o Leonardo V3 para eventos discretos** y **Arduino por Serial para valores continuos** (distancia, presión o luz). No necesitas conectar físicamente ambas placas para controlarlas desde la misma escena. Si conectas `KEY_OUT` de Makey Makey al UNO, solo obtendrás una señal general de que se activó alguna tecla; **no la identidad de cada letra**.
 
 ## 7.3. Comunicación mediante OSC
 
