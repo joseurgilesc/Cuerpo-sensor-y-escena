@@ -63,27 +63,48 @@ const pads=inputs.map(([,key,name,color],i)=>{
   const pad=document.createElement('button');
   pad.style.setProperty('--ink',color);
   pad.innerHTML='<b>'+key+'</b>'+name+' · <span>0</span>';
-  pad.onclick=()=>hit(i);
+  pad.onclick=()=>{
+    hit(i);
+    if(i===3) micStatus.textContent='Prueba con botón · no se recibió una tecla';
+  };
   get('footer').append(pad);
   return pad;
 });
+// Los pulsos del Leonardo son independientes. Un keyup perdido no debe
+// bloquear el siguiente keydown. El navegador marca la repetición automática.
 const held=new Set();
-window.addEventListener('keydown',e=>{
+const micStatus=get('#mic-status');
+function inputIndex(e){
   const key=e.code==='Space'||e.key===' '?'Space':e.key;
-  const i=inputs.findIndex(row=>row[0]===key);
+  return inputs.findIndex(row=>row[0]===key);
+}
+window.addEventListener('keydown',e=>{
+  const i=inputIndex(e);
   if(i<0||e.altKey||e.ctrlKey||e.metaKey) return;
   e.preventDefault();
-  if(!e.repeat&&!held.has(i)) hit(i);
+  if(e.repeat) return;
   held.add(i);
+  hit(i);
+  if(i===3) micStatus.textContent='Espacio recibido · esperando que se suelte';
 });
-window.addEventListener('keyup',e=>held.delete(e.key===' '?'Space':e.key));
-window.addEventListener('blur',()=>held.clear());
+window.addEventListener('keyup',e=>{
+  const i=inputIndex(e);
+  if(held.delete(i)&&i===3) micStatus.textContent='Espacio liberado · listo para otra palmada';
+});
+function clearKeys(){
+  held.clear();
+  micStatus.textContent='Prueba con tres palmadas separadas por un segundo.';
+}
+window.addEventListener('blur',clearKeys);
+micStatus.hidden=mode!==0;
+clearKeys();
 
 let waves=[],stars=[],angle=0,prev=performance.now();
 const pattern=inputs.map(()=>Array(8).fill(false));
 let start=prev,beat=0;
 function step(now){return Math.floor((now-start)/300)}
 get('#reset').onclick=function(){
+  clearKeys();
   waves=[]; stars=[]; angle=0; start=performance.now(); beat=0;
   pattern.forEach(row=>row.fill(false));
   pads.forEach((pad,i)=>{

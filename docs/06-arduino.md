@@ -16,11 +16,13 @@ Conecta el Leonardo por USB y abre el primer ejemplo. Si ya envía estas teclas,
 | Touch capacitivo | Toca y suelta | ↑ |
 | Micrófono | Da una palmada | Espacio |
 
-Cada ejemplo **V8** responde a los cuatro sensores. También puedes usar el teclado o tocar los botones de la pantalla. Primero prueba en silencio. Para escuchar las notas, pulsa **Activar sonido** y usa audífonos para evitar que el micrófono capte los altavoces.
+Cada ejemplo **V9** responde a los cuatro sensores. También puedes usar el teclado o tocar los botones de la pantalla. Primero prueba en silencio. Para escuchar las notas, pulsa **Activar sonido** y usa audífonos para evitar que el micrófono capte los altavoces.
 
 ### 1. Mapa de señales
 
 Activa cada sensor una vez. Los cuatro contadores deben marcar 1. Si alguno queda en cero, prueba su tecla en la misma ventana para aislar el problema.
+
+**Micrófono** · Pulsa Reiniciar y da tres palmadas separadas por un segundo. Si el contador se queda en 1, pulsa y suelta la barra espaciadora dos veces. Si sube a 3, comprueba si el LED de señal DO cambia con cada palmada y si el Leonardo vuelve a enviar Espacio. El botón en pantalla solo simula el gesto.
 
 <a href="../examples/arduino-escenas/?escena=1" target="_blank" rel="noopener" class="md-button md-button--primary">▶ Abrir Mapa de señales</a>
 
