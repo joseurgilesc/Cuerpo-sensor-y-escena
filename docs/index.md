@@ -37,6 +37,8 @@ La documentación se estructura en trece secciones que siguen el ciclo de vida d
 | 12 | Operación y mantenimiento | Cómo montar, encender, apagar y conservar el sistema. |
 | 13 | Entrega y transferencia | Qué se entrega y cómo se transfiere al equipo docente. |
 
+**Práctica de hardware:** [Arduino Leonardo como teclado multisensor (6B)](06b-leonardo-multisensor.md): cinco sensores, conexiones, calibración y sketches descargables para controlar las escenas de Makey Makey.
+
 ## Relación con Google Classroom
 
 Este sitio es la **fuente técnica** del proyecto. El proceso de aprendizaje se organiza en la clase de Google Classroom **«Cuerpo, sensor, escena»**, donde cada actividad enlaza a la página técnica necesaria para realizarla.
